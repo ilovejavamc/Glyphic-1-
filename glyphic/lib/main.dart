@@ -6,7 +6,7 @@ import 'ui.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await GoogleFonts.pendingFonts([GoogleFonts.doto(fontWeight: FontWeight.w800), GoogleFonts.pixelifySans(), GoogleFonts.jetBrainsMono()]);
+  await GoogleFonts.pendingFonts([GoogleFonts.pixelifySans(), GoogleFonts.jetBrainsMono()]);
   final prefs = await SharedPreferences.getInstance();
   themeMode.value = ThemeMode.values[prefs.getInt('theme') ?? 0];
   logoIdx.value = prefs.getInt('logo') ?? 0;

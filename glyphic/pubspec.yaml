@@ -1,5 +1,5 @@
 name: glyphic
-description: "Glyphic (1) - Nothing-style multi-source music player"
+description: Glyphic (1): Nothing-style multi-source music player
 publish_to: none
 version: 0.4.0+4
 environment:
@@ -23,3 +23,8 @@ flutter:
   uses-material-design: true
   assets:
     - assets/logo/
+  fonts:
+    - family: Doto
+      fonts:
+        - asset: assets/fonts/Doto-ExtraBold.ttf
+          weight: 800

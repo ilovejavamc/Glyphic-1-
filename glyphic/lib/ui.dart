@@ -34,7 +34,7 @@ TextStyle _apply(String id, TextStyle b, bool title) {
       final f = fontFamilies[id];
       if (f != null) return b.copyWith(fontFamily: f, fontFamilyFallback: [fb]);
   }
-  return title ? GoogleFonts.doto(textStyle: b).copyWith(fontFamilyFallback: [fb]) : GoogleFonts.jetBrainsMono(textStyle: b);
+  return title ? b.copyWith(fontFamily: 'Doto', fontFamilyFallback: [fb]) : GoogleFonts.jetBrainsMono(textStyle: b);
 }
 
 TextStyle dot(BuildContext c, double s, {Color? color}) =>
@@ -899,7 +899,7 @@ final logoIdx = ValueNotifier<int>(0);
 Future<void> setLogo(int i) async {
   logoIdx.value = i;
   try {
-    await FlutterDynamicIconPlus.setAlternateIconName(iconName: logos[i].$3, showAlert: false);
+    await FlutterDynamicIconPlus.setAlternateIconName(iconName: logos[i].$3);
   } catch (_) {}
 }
 

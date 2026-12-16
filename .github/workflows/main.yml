@@ -3,6 +3,9 @@ on: workflow_dispatch
 jobs:
   ipa:
     runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: glyphic
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
@@ -37,4 +40,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: Glyphic-ipa
-          path: Glyphic.ipa
+          path: glyphic/Glyphic.ipa

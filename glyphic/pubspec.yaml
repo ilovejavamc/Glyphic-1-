@@ -1,5 +1,5 @@
 name: glyphic
-description: Glyphic (1): Nothing-style multi-source music player
+description: "Glyphic (1) - Nothing-style multi-source music player"
 publish_to: none
 version: 0.4.0+4
 environment:

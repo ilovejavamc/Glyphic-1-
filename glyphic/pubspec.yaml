@@ -1,0 +1,25 @@
+name: glyphic
+description: Glyphic (1): Nothing-style multi-source music player
+publish_to: none
+version: 0.4.0+4
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  google_fonts: ^6.3.0
+  shared_preferences: ^2.3.0
+  flutter_dynamic_icon_plus: any
+  file_picker: ^8.1.2
+  path_provider: ^2.1.0
+dev_dependencies:
+  flutter_launcher_icons: ^0.14.1
+flutter_launcher_icons:
+  ios: true
+  android: false
+  image_path: assets/logo/dark.png
+  remove_alpha_ios: true
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/logo/

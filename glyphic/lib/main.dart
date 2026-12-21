@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'fonts.dart';
+import 'home.dart';
 import 'ui.dart';
 
 Future<void> main() async {
@@ -12,6 +13,8 @@ Future<void> main() async {
   logoIdx.value = prefs.getInt('logo') ?? 0;
   fontTitle.value = prefs.getString('ft') ?? 'doto';
   fontBody.value = prefs.getString('fb') ?? 'jb';
+  recs.value = (prefs.getStringList('recs') ?? ['electro', 'indie']).toSet();
+  recs.addListener(() => prefs.setStringList('recs', recs.value.toList()));
   await restoreFonts();
   themeMode.addListener(() => prefs.setInt('theme', themeMode.value.index));
   logoIdx.addListener(() => prefs.setInt('logo', logoIdx.value));

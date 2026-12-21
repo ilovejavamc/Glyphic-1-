@@ -5,6 +5,8 @@ import 'package:google_fonts/google_fonts.dart';
 import 'core.dart';
 import 'package:flutter_dynamic_icon_plus/flutter_dynamic_icon_plus.dart';
 import 'fonts.dart';
+import 'home.dart';
+import 'gesture.dart';
 import 'icons.dart';
 
 final themeMode = ValueNotifier<ThemeMode>(ThemeMode.system);
@@ -317,11 +319,14 @@ String short(Src s) => const {Src.youtube: 'YT', Src.soundcloud: 'SC', Src.spoti
 class TrackList extends StatelessWidget {
   final List<Track> tracks;
   final String label;
-  const TrackList(this.tracks, {super.key, this.label = 'Треки'});
+  final bool embedded;
+  const TrackList(this.tracks, {super.key, this.label = 'Треки', this.embedded = false});
   @override
   Widget build(BuildContext context) => ListenableBuilder(
         listenable: Listenable.merge([player, favorites]),
         builder: (c, _) => ListView.builder(
+          shrinkWrap: embedded,
+          physics: embedded ? const NeverScrollableScrollPhysics() : null,
           padding: const EdgeInsets.only(bottom: 24),
           itemCount: tracks.length + 1,
           itemBuilder: (c, k) {
@@ -450,12 +455,6 @@ void showSources(BuildContext context) {
       ),
     ),
   );
-}
-
-class HomePage extends StatelessWidget {
-  const HomePage({super.key});
-  @override
-  Widget build(BuildContext c) => const Column(children: [Header('Glyphic (1)', leading: LogoMark(size: 34)), Expanded(child: Results(''))]);
 }
 
 class LibraryPage extends StatelessWidget {
@@ -812,7 +811,7 @@ class PlayerPage extends StatelessWidget {
           final fav = favorites.value.any((x) => x.id == t.id);
           final nxt = player.queue.length > 1 ? player.queue[(player.index + 1) % player.queue.length] : null;
           return Scaffold(
-            body: Stack(children: [
+            body: SwipeDownDismiss(child: Stack(children: [
               Positioned.fill(child: CustomPaint(painter: _Dots(c.np.line.withOpacity(.6)))),
               SafeArea(
                 child: Padding(
@@ -882,7 +881,7 @@ class PlayerPage extends StatelessWidget {
                   ]),
                 ),
               ),
-            ]),
+            ])),
           );
         },
       );

@@ -19,7 +19,8 @@ class Track {
   final Src src;
   final int seconds;
   final Uri? stream; // ссылка на аудио, когда источник её отдаёт
-  const Track({required this.id, required this.title, required this.artist, required this.src, required this.seconds, this.stream});
+  final String genre;
+  const Track({required this.id, required this.title, required this.artist, required this.src, required this.seconds, this.stream, this.genre = ''});
 }
 
 /// Контракт источника. Для каждого сервиса напишите свою реализацию
@@ -28,6 +29,8 @@ abstract class MusicSource {
   Src get id;
   Future<List<Track>> search(String query);
 }
+
+const demoGenres = ['electro', 'hiphop', 'indie', 'rock', 'jazz', 'ambient', 'pop', 'phonk'];
 
 /// Заглушка с вымышленными треками.
 class DemoSource implements MusicSource {
@@ -50,6 +53,7 @@ class DemoSource implements MusicSource {
           title: _t[(i + k) % _t.length][0] as String,
           artist: _t[(i + k) % _t.length][1] as String,
           seconds: _t[(i + k) % _t.length][2] as int,
+          genre: demoGenres[(i * 2 + k) % demoGenres.length],
           src: id,
         )
     ];

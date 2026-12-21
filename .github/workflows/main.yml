@@ -76,7 +76,7 @@ jobs:
       - name: Build
         run: |
           set -o pipefail
-          flutter build ios --release --no-codesign -v 2>&1 | tee build.log || { grep -n -i "error" build.log | tail -40; exit 1; }
+          flutter build ios --release --no-codesign -v --dart-define=YT_KEY=${{ secrets.YT_KEY }} 2>&1 | tee build.log || { grep -n -i "error" build.log | tail -40; exit 1; }
       - run: |
           mkdir Payload
           cp -R build/ios/iphoneos/Runner.app Payload/
